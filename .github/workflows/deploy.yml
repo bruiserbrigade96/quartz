@@ -1,3 +1,4 @@
+@"
 name: Deploy Quartz site to GitHub Pages
 
 on:
@@ -37,10 +38,15 @@ jobs:
     needs: build
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: `${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+"@ | Out-File -FilePath .github\workflows\deploy.yml -Encoding utf8
 ```
+
+Then push it:
+```
+npx quartz sync --no-pull
